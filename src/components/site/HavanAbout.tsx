@@ -1,8 +1,13 @@
-import { MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { MessageCircle, Volume2 } from "lucide-react";
 import { motion } from "motion/react";
+import omChantAudio from "@/assets/Om_chant.mp3";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
+
+// Controlled meditative volume (0.0 to 1.0) via Web Audio GainNode (works on iOS & desktop)
+const OM_CHANT_VOLUME = 0.12;
 
 /* ─── SVG petal ring ───────────────────────────────────────── */
 function PetalRing({ r, petals = 8 }: { r: number; petals?: number }) {
@@ -33,12 +38,153 @@ function PetalRing({ r, petals = 8 }: { r: number; petals?: number }) {
 }
 
 /* ─── Main Om Animation (Scalable & Responsive) ───────────────── */
-function OmAnimation() {
+function OmAnimation({ lang }: { lang: string }) {
   const orbits8 = Array.from({ length: 8 }, (_, i) => (i * 360) / 8);
   const orbits12 = Array.from({ length: 12 }, (_, i) => (i * 360) / 12);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const manualStartRef = useRef<(() => void) | null>(null);
+  const [needsTap, setNeedsTap] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!AudioCtx) return;
+
+    const ctx = new AudioCtx();
+    const gainNode = ctx.createGain();
+    gainNode.gain.value = OM_CHANT_VOLUME;
+    gainNode.connect(ctx.destination);
+
+    let buffer: AudioBuffer | null = null;
+    let source: AudioBufferSourceNode | null = null;
+    let isInView = false;
+    let disposed = false;
+
+    const stopChant = () => {
+      setNeedsTap(false);
+      if (!source) return;
+      try {
+        source.stop();
+      } catch {
+        // Ignore if already stopped
+      }
+      source.disconnect();
+      source = null;
+    };
+
+    const startChant = async () => {
+      if (disposed || !isInView || document.hidden || !buffer || source) return;
+      if (ctx.state !== "running") {
+        setNeedsTap(true);
+        try {
+          await ctx.resume();
+        } catch {
+          return;
+        }
+      }
+      if (disposed || !isInView || document.hidden || !buffer || source) return;
+      if (ctx.state !== "running") return;
+
+      setNeedsTap(false);
+      const node = ctx.createBufferSource();
+      node.buffer = buffer;
+      node.loop = true;
+      node.connect(gainNode);
+      node.start(0);
+      source = node;
+    };
+
+    manualStartRef.current = () => {
+      if (disposed) return;
+      ctx
+        .resume()
+        .then(() => {
+          if (isInView) void startChant();
+        })
+        .catch(() => {});
+    };
+
+    fetch(omChantAudio)
+      .then((res) => res.arrayBuffer())
+      .then((arr) => ctx.decodeAudioData(arr))
+      .then((decoded) => {
+        if (disposed) return;
+        buffer = decoded;
+        if (isInView) {
+          void startChant();
+        }
+      })
+      .catch(() => {
+        // Ignore fetch/decode failure
+      });
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry?.isIntersecting ?? false;
+        if (isInView) {
+          void startChant();
+        } else {
+          stopChant();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    const onUserGesture = () => {
+      if (disposed) return;
+      if (ctx.state !== "running") {
+        ctx
+          .resume()
+          .then(() => {
+            if (isInView) void startChant();
+          })
+          .catch(() => {});
+      } else if (isInView && !source) {
+        void startChant();
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stopChant();
+      } else if (isInView) {
+        void startChant();
+      }
+    };
+
+    observer.observe(el);
+    window.addEventListener("pointerdown", onUserGesture, { passive: true });
+    window.addEventListener("click", onUserGesture, { passive: true });
+    window.addEventListener("touchend", onUserGesture, { passive: true });
+    window.addEventListener("keydown", onUserGesture, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      disposed = true;
+      manualStartRef.current = null;
+      observer.disconnect();
+      window.removeEventListener("pointerdown", onUserGesture);
+      window.removeEventListener("click", onUserGesture);
+      window.removeEventListener("touchend", onUserGesture);
+      window.removeEventListener("keydown", onUserGesture);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      stopChant();
+      gainNode.disconnect();
+      ctx.close().catch(() => {});
+    };
+  }, []);
 
   return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[270px] items-center justify-center sm:max-w-[320px]">
+    <div ref={containerRef} className="flex w-full flex-col items-center">
+      <div
+        onClick={() => manualStartRef.current?.()}
+        className="relative mx-auto flex aspect-square w-full max-w-[270px] cursor-pointer items-center justify-center sm:max-w-[320px]"
+      >
       {/* Outer SVG mandala rings */}
       <motion.svg
         viewBox="0 0 200 200"
@@ -149,6 +295,18 @@ function OmAnimation() {
       >
         ॐ
       </motion.span>
+      </div>
+
+      {needsTap && (
+        <button
+          type="button"
+          onClick={() => manualStartRef.current?.()}
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50/90 px-4 py-2 text-xs font-medium text-red-700 shadow-sm transition-colors hover:bg-red-100"
+        >
+          <Volume2 className="size-4" />
+          {lang === "hi" ? "ॐ ध्वनि सुनने के लिए टैप करें" : "Tap to play Om chant"}
+        </button>
+      )}
     </div>
   );
 }
@@ -189,7 +347,7 @@ export function HavanAbout() {
 
         {/* Om Animation divider */}
         <div className="mt-8 flex items-center justify-center">
-          <OmAnimation />
+          <OmAnimation lang={lang} />
         </div>
 
         {/* Body paragraphs */}

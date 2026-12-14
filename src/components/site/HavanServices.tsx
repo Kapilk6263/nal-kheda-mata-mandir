@@ -1,7 +1,7 @@
 import { MessageCircle } from "lucide-react";
-import havanImg from "@/assets/havan1.jpeg";
+import ashishHavan3Img from "@/assets/Ashsish_havan3.jpg";
 import templeImg from "@/assets/temple1.jpg";
-import panditImg from "@/assets/pandit1.png";
+import ashishHavanImg from "@/assets/Ashsish_havan.jpg";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
@@ -11,7 +11,7 @@ const cards = {
     {
       title: "Havan in Your Name",
       desc: "A personalised Havan performed with sankalp in your name and gotra — you can join live via video call from anywhere.",
-      image: havanImg,
+      image: ashishHavan3Img,
       cta: "Jai Maa Baglamukhi. I want to book a Havan in my name.",
     },
     {
@@ -23,7 +23,7 @@ const cards = {
     {
       title: "Online Havan Booking",
       desc: "Book a Havan from home. Pandit Ji performs the ritual at the temple — you join live on video call. Prasad is sent by post.",
-      image: panditImg,
+      image: ashishHavanImg,
       cta: "Jai Maa Baglamukhi. I want to book an online Havan. Please guide me.",
     },
   ],
@@ -31,7 +31,7 @@ const cards = {
     {
       title: "आपके नाम से हवन",
       desc: "आपके नाम एवं गोत्र से संकल्प लेकर हवन — वीडियो कॉल पर कहीं से भी लाइव जुड़ सकते हैं।",
-      image: havanImg,
+      image: ashishHavan3Img,
       cta: "जय माँ बगलामुखी। मैं अपने नाम से हवन बुक करना चाहता/चाहती हूँ।",
     },
     {
@@ -43,7 +43,7 @@ const cards = {
     {
       title: "ऑनलाइन हवन बुकिंग",
       desc: "घर बैठे हवन बुक करें। पंडित जी मंदिर में अनुष्ठान करते हैं — आप वीडियो कॉल से जुड़ें। प्रसाद डाक से भेजा जाता है।",
-      image: panditImg,
+      image: ashishHavanImg,
       cta: "जय माँ बगलामुखी। मैं ऑनलाइन हवन बुक करना चाहता/चाहती हूँ। कृपया मार्गदर्शन करें।",
     },
   ],

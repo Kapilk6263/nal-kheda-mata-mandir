@@ -4,7 +4,8 @@ import havanVideo from "@/assets/havan-video.mp4";
 import templeImg from "@/assets/temple1.jpg";
 import yatinSharmaImg from "@/assets/yatin_sharma.jpg";
 import img5 from "@/assets/img5.jpeg";
-import matajiImg from "@/assets/mataji.png";
+import ashishHavan3Img from "@/assets/Ashsish_havan3.jpg";
+import ashishHavan2Img from "@/assets/Ashish_havan2.jpg";
 import { useLanguage } from "@/lib/i18n";
 import { Reveal } from "./Reveal";
 
@@ -13,7 +14,8 @@ const galleryItems = [
   { src: templeImg,      type: "image" as const, alt: "Siddhpeeth temple exterior" },
   { src: yatinSharmaImg, type: "image" as const, alt: "Pandit Yatin Sharma" },
   { src: img5,           type: "image" as const, alt: "Temple" },
-  { src: matajiImg,      type: "image" as const, alt: "Maa Baglamukhi" },
+  { src: ashishHavan3Img, type: "image" as const, alt: "Havan ceremony with Pandit Ashish Sharma" },
+  { src: ashishHavan2Img, type: "image" as const, alt: "Vedic havan ritual at the temple" },
 ];
 
 export function HavanGallery() {

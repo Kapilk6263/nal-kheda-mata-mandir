@@ -11,6 +11,7 @@ import { HavanHeader } from "@/components/site/HavanHeader";
 import { LanguageProvider } from "@/lib/i18n";
 import panditJi from "@/assets/yatin.jpeg";
 import yatinSharma from "@/assets/yatin_sharma.jpg";
+import ashishSharma from "@/assets/Ashish_sharma.jpg";
 import yatinHavan from "@/assets/yatin_havan.mp4";
 
 const title = "Havan & Pooja Services | Nal Kheda Mata Mandir";
@@ -18,9 +19,10 @@ const description =
   "Book authentic Vedic Havan and Pooja at Siddhpeeth Maa Baglamukhi, Nalkheda. Havan in your name, visit the temple, or join online — with Pandit Yatin Sharma.";
 
 // Havan hero slides:
-//   1. yatin.jpeg  — the original pandit photo (already present)
-//   2. yatin_sharma.jpg — additional pandit photo
-//   3. yatin_havan.mp4  — havan video
+//   1. yatin.jpeg        — the original pandit photo (already present)
+//   2. yatin_sharma.jpg  — additional pandit photo
+//   3. Ashish_sharma.jpg — Pandit Ashish Sharma photo
+//   4. yatin_havan.mp4   — havan video
 const HAVAN_SLIDES: HeroSlide[] = [
   {
     id: 1,
@@ -36,6 +38,12 @@ const HAVAN_SLIDES: HeroSlide[] = [
   },
   {
     id: 3,
+    type: "image",
+    url: ashishSharma,
+    alt: "Pandit Ashish Sharma",
+  },
+  {
+    id: 4,
     type: "video",
     url: yatinHavan,
   },
