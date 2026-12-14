@@ -85,14 +85,9 @@ export function HavanVisitors() {
                 <div className="flex-shrink-0 rounded-xl bg-orange-100 p-3">
                   <Eye className="size-6 text-orange-600" />
                 </div>
-                <div>
-                  <p className="text-sm font-semibold text-muted-foreground">
-                    Devotees Visited
-                  </p>
-                  <p className="text-xs text-muted-foreground/60">
-                    Unique visitors only
-                  </p>
-                </div>
+                <p className="text-sm font-semibold text-muted-foreground">
+                  Devotees Visited
+                </p>
               </div>
 
               {/* Count */}
