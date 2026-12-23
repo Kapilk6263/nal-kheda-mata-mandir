@@ -54,7 +54,7 @@ export function HavanServices() {
   const items = cards[lang] ?? cards.en;
 
   return (
-    <section className="py-12 md:py-16">
+    <section id="services" className="py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-4xl font-bold leading-tight text-gray-900 sm:text-5xl md:text-6xl">

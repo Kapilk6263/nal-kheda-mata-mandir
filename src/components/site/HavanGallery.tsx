@@ -74,7 +74,7 @@ export function HavanGallery() {
   }, []);
 
   return (
-    <section className="bg-card/60 py-12 md:py-16">
+    <section id="gallery" className="bg-card/60 py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">

@@ -335,7 +335,7 @@ export function HavanAbout() {
         };
 
   return (
-    <section className="py-12 md:py-16 overflow-hidden">
+    <section id="about" className="py-12 md:py-16 overflow-hidden">
       <div className="mx-auto max-w-3xl px-5">
         {/* Heading */}
         <Reveal className="text-center">

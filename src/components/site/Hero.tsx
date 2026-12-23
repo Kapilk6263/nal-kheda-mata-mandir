@@ -229,7 +229,7 @@ export function Hero({
 
               {showVisitWebsite && (
                 <a
-                  href="/"
+                  href="/havan"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 text-base font-semibold text-black shadow-md transition-all hover:bg-gold/90 hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Home className="size-5" />

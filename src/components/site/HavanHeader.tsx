@@ -31,7 +31,7 @@ export function HavanHeader() {
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 md:h-20 md:px-8">
         {/* Logo — top left */}
         <a
-          href="/havan"
+          href="/"
           aria-label="Maa Baglamukhi – Yatin Sharma"
           className="flex min-w-0 shrink items-center"
         >
