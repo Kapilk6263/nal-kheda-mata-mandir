@@ -28,17 +28,17 @@ export function HavanHeader() {
         WebkitTransform: "translateZ(0)",
       }}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 md:h-20 md:px-8">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 md:h-20 md:px-8">
         {/* Logo — top left */}
         <a
           href="/havan"
           aria-label="Maa Baglamukhi – Yatin Sharma"
-          className="flex shrink-0 items-center"
+          className="flex min-w-0 shrink items-center"
         >
           <img
             src={logo}
             alt="Maa Baglamukhi – Yatin Sharma"
-            className="h-11 w-auto max-w-[210px] object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] sm:h-13 sm:max-w-[260px] md:h-14 md:max-w-none"
+            className="h-11 w-auto max-w-[185px] object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)] sm:h-13 sm:max-w-[260px] md:h-14 md:max-w-none"
             loading="eager"
           />
         </a>

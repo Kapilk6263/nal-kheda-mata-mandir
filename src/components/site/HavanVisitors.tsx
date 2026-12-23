@@ -79,13 +79,13 @@ export function HavanVisitors() {
             {/* Top accent bar */}
             <div className="h-1.5 w-full bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500" />
 
-            <div className="flex items-center justify-between gap-4 px-5 py-3.5">
+            <div className="flex items-center justify-between gap-3 pl-4 pr-20 py-3.5 sm:gap-4 sm:px-5">
               {/* Icon + label */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="flex-shrink-0 rounded-xl bg-orange-100 p-3">
                   <Eye className="size-6 text-orange-600" />
                 </div>
-                <p className="text-sm font-semibold text-muted-foreground">
+                <p className="whitespace-nowrap text-sm font-semibold text-muted-foreground">
                   Devotees Visited
                 </p>
               </div>

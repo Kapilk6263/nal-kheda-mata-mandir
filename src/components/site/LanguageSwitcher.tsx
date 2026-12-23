@@ -27,16 +27,16 @@ export function LanguageSwitcher({ variant }: { variant: "light" | "dark" }) {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm transition-colors md:px-4 md:py-2.5",
+          "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 text-sm transition-colors md:px-4 md:py-2.5",
           variant === "light"
             ? "border-border bg-card text-primary hover:border-gold"
             : "border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground hover:border-gold",
         )}
       >
-        <Globe className="size-4" />
-        <span>{current.short}</span>
+        <Globe className="size-4 shrink-0" />
+        <span>{current.label}</span>
         <ChevronDown
-          className={cn("size-3.5 transition-transform", open && "rotate-180")}
+          className={cn("size-3.5 shrink-0 transition-transform", open && "rotate-180")}
         />
       </button>
 

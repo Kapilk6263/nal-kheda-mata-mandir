@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/site/Hero";
 import type { HeroSlide } from "@/components/site/Hero";
 import { HavanServices } from "@/components/site/HavanServices";
+import { HavanAstrologyCard } from "@/components/site/HavanAstrologyCard";
 import { HavanGallery } from "@/components/site/HavanGallery";
 import { HavanAbout } from "@/components/site/HavanAbout";
 import { SocialMedia } from "@/components/site/SocialMedia";
@@ -71,6 +72,7 @@ function HavanPage() {
         <main>
           <Hero hideStats slides={HAVAN_SLIDES} autoPlay showVisitWebsite />
           <HavanServices />
+          <HavanAstrologyCard />
           <HavanGallery />
           <SocialMedia />
           <HavanAbout />
