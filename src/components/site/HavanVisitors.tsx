@@ -4,6 +4,62 @@ import { Reveal } from "./Reveal";
 
 const STORAGE_KEY = "havan_visited";
 
+// Guards against duplicate POSTs in React StrictMode or SPA remounts
+let visitRecordedInSession = false;
+let inFlightPost: Promise<number> | null = null;
+
+function hasStoredVisit(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markStoredVisit(): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, "1");
+  } catch {
+    // Ignore storage errors (e.g. strict privacy modes); server cookie still deduplicates
+  }
+}
+
+async function fetchHavanVisitorCount(): Promise<number> {
+  const alreadyCounted = visitRecordedInSession || hasStoredVisit();
+
+  if (alreadyCounted) {
+    const res = await fetch("/api/havan-visitor-count", {
+      method: "GET",
+      cache: "no-store",
+      credentials: "same-origin",
+    });
+    if (!res.ok) throw new Error("failed");
+    const data: { count: number } = await res.json();
+    return data.count;
+  }
+
+  if (!inFlightPost) {
+    inFlightPost = (async () => {
+      try {
+        const res = await fetch("/api/havan-visitor-count", {
+          method: "POST",
+          cache: "no-store",
+          credentials: "same-origin",
+        });
+        if (!res.ok) throw new Error("failed");
+        const data: { count: number } = await res.json();
+        visitRecordedInSession = true;
+        markStoredVisit();
+        return data.count;
+      } finally {
+        inFlightPost = null;
+      }
+    })();
+  }
+
+  return inFlightPost;
+}
+
 function AnimatedNumber({ value }: { value: number | null }) {
   const [display, setDisplay] = useState(0);
 
@@ -37,22 +93,9 @@ export function HavanVisitors() {
 
     async function track() {
       try {
-        const alreadyCounted = localStorage.getItem(STORAGE_KEY);
-
-        const res = await fetch("/api/havan-visitor-count", {
-          // POST increments (new visitor), GET only reads (returning visitor)
-          method: alreadyCounted ? "GET" : "POST",
-          cache: "no-store",
-        });
-
-        if (!res.ok) throw new Error("failed");
-
-        const data: { count: number } = await res.json();
-
+        const nextCount = await fetchHavanVisitorCount();
         if (!cancelled) {
-          setCount(data.count);
-          // Mark this device as already counted
-          if (!alreadyCounted) localStorage.setItem(STORAGE_KEY, "1");
+          setCount(nextCount);
         }
       } catch {
         if (!cancelled) setError(true);
@@ -79,13 +122,13 @@ export function HavanVisitors() {
             {/* Top accent bar */}
             <div className="h-1.5 w-full bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500" />
 
-            <div className="flex items-center justify-between gap-3 pl-4 pr-20 py-3.5 sm:gap-4 sm:px-5">
+            <div className="flex items-center justify-between gap-4 px-4 py-3.5 sm:px-5">
               {/* Icon + label */}
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex-shrink-0 rounded-xl bg-orange-100 p-3">
-                  <Eye className="size-6 text-orange-600" />
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex-shrink-0 rounded-xl bg-orange-100 p-2.5 sm:p-3">
+                  <Eye className="size-5 text-orange-600 sm:size-6" />
                 </div>
-                <p className="whitespace-nowrap text-sm font-semibold text-muted-foreground">
+                <p className="text-sm font-semibold leading-tight text-muted-foreground">
                   Devotees Visited
                 </p>
               </div>
@@ -93,7 +136,7 @@ export function HavanVisitors() {
               {/* Count */}
               <p
                 aria-live="polite"
-                className="flex-shrink-0 font-display text-3xl font-bold tracking-tight text-orange-600"
+                className="flex-shrink-0 font-display text-2xl font-bold tabular-nums tracking-tight text-orange-600 sm:text-3xl"
               >
                 <AnimatedNumber value={count} />
               </p>

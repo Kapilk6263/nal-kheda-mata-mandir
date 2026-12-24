@@ -18,7 +18,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import panditPortrait from "@/assets/yatin.jpeg";
+import panditPortrait from "@/assets/pandit-astro-portrait.jpg";
 import certJyotishMartand from "@/assets/cert-jyotish-martand.jpg";
 import certJyotishDiwakar from "@/assets/cert-jyotish-diwakar.jpg";
 import { site } from "@/lib/site";
@@ -184,7 +184,7 @@ export function HavanAstrologyCard() {
           verifiedBadge: "सत्यापित ज्योतिषी",
           name: "पंडित यतीन्द्र शर्मा",
           role: "प्रमाणित वैदिक ज्योतिषी एवं हवन विशेषज्ञ",
-          stats: "10+ वर्ष अनुभव • 1000+ श्रद्धालु",
+          stats: "3+ वर्ष अनुभव • 500+ श्रद्धालु",
           certsLabel: "प्रमाण-पत्र",
           viewBtn: "देखें",
           specialties: "कुंडली वाचन • बगलामुखी हवन • वास्तु",
@@ -206,7 +206,7 @@ export function HavanAstrologyCard() {
           verifiedBadge: "VERIFIED ASTROLOGER",
           name: "Pandit Yatindra Sharma",
           role: "Certified Vedic Astrologer & Havan Specialist",
-          stats: "10+ Yrs Exp. • 1000+ Happy Devotees",
+          stats: "3+ Yrs Exp. • 500+ Happy Devotees",
           certsLabel: "CERTIFICATES",
           viewBtn: "View",
           specialties: "Kundali Reading • Baglamukhi Havan • Vastu",
@@ -362,7 +362,7 @@ export function HavanAstrologyCard() {
                       src={panditPortrait}
                       alt={copy.name}
                       loading="lazy"
-                      className="size-full object-cover object-top"
+                      className="size-full object-cover object-[50%_30%]"
                     />
                   </div>
                 </div>
@@ -446,21 +446,50 @@ export function HavanAstrologyCard() {
                   {copy.specialties}
                 </p>
 
-                {/* Golden 3D CTA Button */}
+                {/* Green 3D CTA Button */}
                 <div className="relative z-20 mt-4" style={{ transform: "translateZ(26px)" }}>
-                  <a
+                  <motion.a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="group/cta relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#c98c24]/50 bg-gradient-to-b from-[#f6c864] via-[#eab143] to-[#d99527] px-5 py-3.5 text-sm font-bold text-[#3f1f04] shadow-[0_8px_20px_-6px_rgba(196,130,20,0.65),0_2px_0_#b57415,inset_0_1px_0_rgba(255,255,255,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-[1.03] active:translate-y-0.5 active:shadow-[0_3px_10px_-4px_rgba(196,130,20,0.65)] sm:text-[15px]"
+                    {...(prefersReducedMotion
+                      ? {}
+                      : {
+                          initial: { y: 10, scale: 0.98 },
+                          whileInView: {
+                            y: [0, -4, 0],
+                            scale: [1, 1.02, 1],
+                            rotate: [0, -1, 1, -0.5, 0.5, 0],
+                          },
+                          viewport: { once: false, amount: 0.6 },
+                          whileHover: {
+                            y: -3,
+                            scale: 1.025,
+                            rotate: [0, -1, 1, 0],
+                            transition: {
+                              duration: 0.35,
+                              ease: [0.22, 1, 0.36, 1],
+                            },
+                          },
+                          whileTap: {
+                            y: 3,
+                            scale: 0.985,
+                            transition: { duration: 0.1 },
+                          },
+                          transition: {
+                            duration: 0.7,
+                            ease: [0.22, 1, 0.36, 1],
+                          },
+                        })}
+                    className="group/cta relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl border border-[#15803d]/60 bg-gradient-to-b from-[#2fe06e] via-[#22c55e] to-[#16a34a] px-5 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_-6px_rgba(22,163,74,0.6),0_4px_0_#15803d,inset_0_1px_0_rgba(255,255,255,0.45)] transition-[filter,box-shadow] duration-200 hover:brightness-[1.04] hover:shadow-[0_12px_24px_-6px_rgba(22,163,74,0.65),0_5px_0_#15803d,inset_0_1px_0_rgba(255,255,255,0.5)] active:shadow-[0_3px_10px_-4px_rgba(22,163,74,0.55),0_1px_0_#15803d] sm:text-[15px]"
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 group-hover/cta:translate-x-[380%]"
+                      className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover/cta:translate-x-[380%]"
                     />
-                    <MessageCircle className="size-4" />
+                    <MessageCircle className="size-4 transition-transform duration-200 group-hover/cta:-rotate-6 group-hover/cta:scale-110" />
                     <span>{copy.cta}</span>
-                  </a>
+                  </motion.a>
                 </div>
 
                 {/* Registration footer */}

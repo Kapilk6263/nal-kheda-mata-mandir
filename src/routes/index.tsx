@@ -91,7 +91,7 @@ function Index() {
       <div className="min-h-screen bg-background overflow-x-hidden">
         <HavanHeader />
         <main>
-          <Hero hideStats slides={HAVAN_SLIDES} autoPlay showVisitWebsite />
+          <Hero hideStats slides={HAVAN_SLIDES} autoPlay />
           <HavanServices />
           <HavanAstrologyCard />
           <HavanGallery />
