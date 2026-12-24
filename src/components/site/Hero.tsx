@@ -9,7 +9,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import heroTemple from "@/assets/temple3.png";
 import panditJi from "@/assets/yatin.jpeg";
 import { site } from "@/lib/site";
@@ -67,6 +67,7 @@ export function Hero({
   showVisitWebsite?: boolean;
 }) {
   const { t } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
 
   const activeSlides = slides && slides.length > 0 ? slides : PUJA_SLIDES;
 
@@ -294,27 +295,59 @@ export function Hero({
                 {/* Top Right Control: Mute / Voice Toggle (video slides only) */}
                 {currentSlide.type === "video" && (
                 <div className="absolute top-3 right-3 z-20">
-                  <button
+                  <motion.button
                     type="button"
                     onClick={toggleMute}
                     aria-label={isMuted ? "Unmute" : "Mute"}
-                    className="flex size-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-transform hover:scale-110 active:scale-95"
+                    {...(prefersReducedMotion
+                      ? {}
+                      : isMuted
+                        ? {
+                            animate: { scale: [1, 1.1, 1] },
+                            transition: {
+                              duration: 1.6,
+                              repeat: Infinity,
+                              repeatDelay: 1.4,
+                              ease: [0.22, 1, 0.36, 1],
+                            },
+                          }
+                        : {})}
+                    whileHover={{ scale: 1.12 }}
+                    whileTap={{ scale: 0.92 }}
+                    className="flex size-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md"
                   >
                     {isMuted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
-                  </button>
+                  </motion.button>
                 </div>
                 )}
               </div>
 
               {/* Prev / Dots / Next Controls */}
               <div className="mt-2.5 flex items-center justify-between px-1 py-0.5">
-                <button
+                <motion.button
                   type="button"
                   onClick={handlePrev}
+                  {...(prefersReducedMotion
+                    ? {}
+                    : {
+                        animate: {
+                          x: [0, -3.5, 0],
+                          scale: [1, 1.05, 1],
+                        },
+                        transition: {
+                          duration: 0.9,
+                          delay: 0.6,
+                          repeat: Infinity,
+                          repeatDelay: 2.2,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                        whileHover: { x: -2, scale: 1.08 },
+                        whileTap: { y: 2, scale: 0.95 },
+                      })}
                   className={`flex items-center gap-0.5 rounded-full px-3 py-1 text-xs font-bold ${BTN_3D_CREAM}`}
                 >
                   <ChevronLeft className="size-3.5 stroke-[2.5]" /> Prev
-                </button>
+                </motion.button>
 
                 <div className="flex items-center gap-1.5">
                   {activeSlides.map((_, idx) => (
@@ -335,13 +368,30 @@ export function Hero({
                   ))}
                 </div>
 
-                <button
+                <motion.button
                   type="button"
                   onClick={handleNext}
+                  {...(prefersReducedMotion
+                    ? {}
+                    : {
+                        animate: {
+                          x: [0, 3.5, 0],
+                          scale: [1, 1.05, 1],
+                        },
+                        transition: {
+                          duration: 0.9,
+                          delay: 0.8,
+                          repeat: Infinity,
+                          repeatDelay: 2.2,
+                          ease: [0.22, 1, 0.36, 1],
+                        },
+                        whileHover: { x: 2, scale: 1.08 },
+                        whileTap: { y: 2, scale: 0.95 },
+                      })}
                   className={`flex items-center gap-0.5 rounded-full px-3 py-1 text-xs font-bold ${BTN_3D_CREAM}`}
                 >
                   Next <ChevronRight className="size-3.5 stroke-[2.5]" />
-                </button>
+                </motion.button>
               </div>
 
             </div>
