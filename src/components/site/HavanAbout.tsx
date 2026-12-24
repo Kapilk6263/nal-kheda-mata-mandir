@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import omChantAudio from "@/assets/Om_chant.mp3";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
+import { BTN_3D_GREEN, BTN_3D_RED_SOFT } from "@/lib/button3d";
 import { Reveal } from "./Reveal";
 
 // Controlled meditative volume (0.0 to 1.0) via Web Audio GainNode (works on iOS & desktop)
@@ -301,7 +302,7 @@ function OmAnimation({ lang }: { lang: string }) {
         <button
           type="button"
           onClick={() => manualStartRef.current?.()}
-          className="mt-5 inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50/90 px-4 py-2 text-xs font-medium text-red-700 shadow-sm transition-colors hover:bg-red-100"
+          className={`mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold ${BTN_3D_RED_SOFT}`}
         >
           <Volume2 className="size-4" />
           {lang === "hi" ? "ॐ ध्वनि सुनने के लिए टैप करें" : "Tap to play Om chant"}
@@ -365,8 +366,12 @@ export function HavanAbout() {
             href={site.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-8 py-4 text-base font-semibold text-white shadow-md transition-all hover:bg-[#20ba59] hover:scale-[1.02]"
+            className={`group/cta relative inline-flex items-center gap-2.5 overflow-hidden rounded-full px-8 py-4 text-base font-bold ${BTN_3D_GREEN}`}
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover/cta:translate-x-[380%]"
+            />
             <MessageCircle className="size-5" />
             {content.cta}
           </a>

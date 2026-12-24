@@ -14,6 +14,7 @@ import heroTemple from "@/assets/temple3.png";
 import panditJi from "@/assets/yatin.jpeg";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
+import { BTN_3D_CREAM, BTN_3D_GLASS, BTN_3D_GOLD, BTN_3D_GREEN } from "@/lib/button3d";
 
 // Slide type: either a video or an image
 export type HeroSlide =
@@ -201,19 +202,19 @@ export function Hero({
                 href={`tel:${site.phone}`}
                 {...shakeAnimation}
                 whileHover={{ scale: 1.03 }}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 text-base font-semibold text-black shadow-md transition-colors hover:bg-gold/90"
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold ${BTN_3D_GOLD}`}
               >
-                <Phone className="size-5 text-black" /> {t.hero.call}
+                <Phone className="size-5" /> {t.hero.call}
               </motion.a>
 
-              {/* WhatsApp button: Green background, white text and icon */}
+              {/* WhatsApp button: Green 3D */}
               <motion.a
                 href={site.whatsapp}
                 target="_blank"
                 rel="noreferrer"
                 {...shakeAnimation}
                 whileHover={{ scale: 1.03 }}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-4 text-base font-semibold text-white shadow-md transition-colors hover:bg-[#20ba59]"
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold ${BTN_3D_GREEN}`}
               >
                 <MessageCircle className="size-5 text-white" /> {t.hero.whatsapp}
               </motion.a>
@@ -222,7 +223,7 @@ export function Hero({
                 href={site.mapLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base text-primary-foreground/75 transition-colors hover:text-gold"
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold ${BTN_3D_GLASS}`}
               >
                 <MapPin className="size-5" /> {t.hero.location}
               </a>
@@ -230,7 +231,7 @@ export function Hero({
               {showVisitWebsite && (
                 <a
                   href="/havan"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 text-base font-semibold text-black shadow-md transition-all hover:bg-gold/90 hover:scale-[1.02] active:scale-[0.98]"
+                  className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold ${BTN_3D_GOLD}`}
                 >
                   <Home className="size-5" />
                   {t.nav.home === "होम" ? "मुख्य पृष्ठ" : "Visit Our Website"}
@@ -310,7 +311,7 @@ export function Hero({
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="flex items-center gap-0.5 rounded-full border border-neutral-300 bg-white/90 px-3 py-1 text-xs font-semibold text-neutral-800 shadow-sm transition-all hover:bg-neutral-100 active:scale-95"
+                  className={`flex items-center gap-0.5 rounded-full px-3 py-1 text-xs font-bold ${BTN_3D_CREAM}`}
                 >
                   <ChevronLeft className="size-3.5 stroke-[2.5]" /> Prev
                 </button>
@@ -337,7 +338,7 @@ export function Hero({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="flex items-center gap-0.5 rounded-full border border-neutral-300 bg-white/90 px-3 py-1 text-xs font-semibold text-neutral-800 shadow-sm transition-all hover:bg-neutral-100 active:scale-95"
+                  className={`flex items-center gap-0.5 rounded-full px-3 py-1 text-xs font-bold ${BTN_3D_CREAM}`}
                 >
                   Next <ChevronRight className="size-3.5 stroke-[2.5]" />
                 </button>

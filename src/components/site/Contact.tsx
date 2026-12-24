@@ -1,6 +1,7 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
+import { BTN_3D_GLASS, BTN_3D_GOLD, BTN_3D_GREEN } from "@/lib/button3d";
 import { Reveal } from "./Reveal";
 
 export function VisitMapGrid({ className = "mt-12" }: { className?: string }) {
@@ -171,25 +172,24 @@ export function Contact() {
               {t.contact.subtitle}
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              {/* Call button with white text and white icon */}
+              {/* Call button: Gold 3D */}
               <a
                 href={`tel:${site.phone}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-4 text-base font-medium text-white transition-transform hover:scale-[1.02]"
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold ${BTN_3D_GOLD}`}
               >
-                <Phone className="size-5 text-white" /> {t.contact.call}
+                <Phone className="size-5" /> {t.contact.call}
               </a>
               <a
                 href={site.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-medium text-white transition-transform hover:scale-[1.02]"
-                style={{ background: "#25D366" }}
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold ${BTN_3D_GREEN}`}
               >
                 <MessageCircle className="size-5" /> {t.contact.whatsapp}
               </a>
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/35 px-7 py-4 text-base font-medium text-primary-foreground transition-colors hover:border-gold hover:text-gold"
+                className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold ${BTN_3D_GLASS}`}
               >
                 <Mail className="size-5" /> {t.contact.email}
               </a>

@@ -3,6 +3,7 @@ import { Menu, X, Phone } from "lucide-react";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { BTN_3D_GREEN, BTN_3D_ORANGE } from "@/lib/button3d";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Navbar() {
@@ -89,7 +90,7 @@ export function Navbar() {
           <LanguageSwitcher variant={scrolled || open ? "light" : "dark"} />
           <a
             href={`tel:${site.phone}`}
-            className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-gold hover:text-primary lg:inline-flex"
+            className={`hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold lg:inline-flex ${BTN_3D_ORANGE}`}
           >
             <Phone className="size-4" /> {t.nav.call}
           </a>
@@ -133,7 +134,7 @@ export function Navbar() {
               href={site.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="block rounded-xl bg-primary px-4 py-4 text-center text-base font-medium text-primary-foreground"
+              className={`block rounded-xl px-4 py-4 text-center text-base font-bold ${BTN_3D_GREEN}`}
             >
               {t.nav.whatsapp}
             </a>

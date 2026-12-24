@@ -3,6 +3,7 @@ import { Check, ChevronDown, Sparkles, Flame, ShieldCheck } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import templeInterior from "@/assets/yatin.jpeg";
 import { useLanguage } from "@/lib/i18n";
+import { BTN_3D_CREAM } from "@/lib/button3d";
 import { Reveal, SectionHeading } from "./Reveal";
 
 export function About() {
@@ -107,7 +108,7 @@ export function About() {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card/60 px-6 py-3 text-sm font-semibold text-primary shadow-sm transition-all hover:border-gold hover:bg-gold/10 hover:text-gold active:scale-95"
+            className={`mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold ${BTN_3D_CREAM}`}
           >
             <span>{expanded ? t.about.readLess : t.about.readMore}</span>
             <ChevronDown

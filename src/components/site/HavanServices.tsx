@@ -4,6 +4,7 @@ import templeImg from "@/assets/temple1.jpg";
 import ashishHavanImg from "@/assets/Ashsish_havan.jpg";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
+import { BTN_3D_GREEN } from "@/lib/button3d";
 import { Reveal } from "./Reveal";
 
 const cards = {
@@ -96,8 +97,12 @@ export function HavanServices() {
                     href={`${site.whatsapp.split("?")[0]}?text=${encodeURIComponent(card.cta)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#20ba59]"
+                    className={`group/cta relative mt-4 flex items-center justify-center gap-2 overflow-hidden rounded-xl py-3 text-sm font-bold ${BTN_3D_GREEN}`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover/cta:translate-x-[380%]"
+                    />
                     <MessageCircle className="size-4" />
                     {lang === "hi" ? "व्हाट्सएप पर बुक करें" : "Book on WhatsApp"}
                   </a>

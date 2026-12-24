@@ -23,6 +23,7 @@ import certJyotishMartand from "@/assets/cert-jyotish-martand.jpg";
 import certJyotishDiwakar from "@/assets/cert-jyotish-diwakar.jpg";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
+import { BTN_3D_CREAM, BTN_3D_GOLD } from "@/lib/button3d";
 import { Reveal } from "./Reveal";
 import {
   Dialog,
@@ -426,7 +427,7 @@ export function HavanAstrologyCard() {
                           </div>
                         </div>
 
-                        <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-xl bg-gradient-to-b from-[#f3c669] to-[#de9e35] px-3 py-1.5 text-xs font-bold text-[#4a2606] shadow-[0_3px_10px_-3px_rgba(184,126,22,0.6),inset_0_1px_0_rgba(255,255,255,0.55)] transition-all duration-300 group-hover/cert:from-[#f6cf79] group-hover/cert:to-[#e5a83e] group-hover/cert:shadow-[0_6px_14px_-4px_rgba(184,126,22,0.7)]">
+                        <span className={`inline-flex flex-shrink-0 items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold ${BTN_3D_GOLD}`}>
                           <span>{copy.viewBtn}</span>
                           <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover/cert:-translate-y-0.5 group-hover/cert:translate-x-0.5" />
                         </span>
@@ -577,8 +578,8 @@ export function HavanAstrologyCard() {
                         }}
                         className={
                           active
-                            ? "cursor-pointer rounded-full border border-[#c99a2e] bg-gradient-to-b from-[#f3c669] to-[#de9e35] px-3 py-1.5 text-xs font-bold text-[#4a2606] shadow-sm"
-                            : "cursor-pointer rounded-full border border-[#e3c686] bg-white px-3 py-1.5 text-xs font-semibold text-[#6d4c41] transition-colors hover:bg-[#fff4dd]"
+                            ? `cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold ${BTN_3D_GOLD}`
+                            : `cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold ${BTN_3D_CREAM}`
                         }
                       >
                         {cert.title}
@@ -590,7 +591,7 @@ export function HavanAstrologyCard() {
                 <button
                   type="button"
                   onClick={() => setZoomed((z) => !z)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e3c686] bg-white px-3 py-1.5 text-xs font-semibold text-[#6b1d1d] transition-colors hover:bg-[#fff4dd]"
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold ${BTN_3D_CREAM}`}
                 >
                   {zoomed ? (
                     <>

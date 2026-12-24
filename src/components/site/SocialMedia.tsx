@@ -1,3 +1,4 @@
+import { BTN_3D_INSTAGRAM, BTN_3D_YOUTUBE } from "@/lib/button3d";
 import { Reveal } from "./Reveal";
 
 // Instagram SVG icon
@@ -62,8 +63,7 @@ const socialLinks = [
     accentBg: "from-[#f09433]/10 via-[#dc2743]/10 to-[#bc1888]/10",
     accentBorder: "border-[#dc2743]/20",
     accentHover: "hover:border-[#dc2743]/40 hover:shadow-[0_4px_24px_-4px_rgba(220,39,67,0.18)]",
-    btnBg:
-      "bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] hover:opacity-90 text-white",
+    btnBg: BTN_3D_INSTAGRAM,
   },
   {
     id: "youtube",
@@ -75,7 +75,7 @@ const socialLinks = [
     accentBg: "from-[#FF0000]/8 to-[#FF0000]/4",
     accentBorder: "border-[#FF0000]/20",
     accentHover: "hover:border-[#FF0000]/40 hover:shadow-[0_4px_24px_-4px_rgba(255,0,0,0.15)]",
-    btnBg: "bg-[#FF0000] hover:bg-[#cc0000] text-white",
+    btnBg: BTN_3D_YOUTUBE,
   },
 ];
 
@@ -116,7 +116,7 @@ export function SocialMedia() {
 
                   {/* CTA button — full width on mobile, auto on sm+ */}
                   <span
-                    className={`w-full rounded-full py-2 text-center text-xs font-semibold shadow-sm transition-all duration-200 group-hover:scale-[1.02] sm:w-auto sm:flex-shrink-0 sm:px-4 ${btnBg}`}
+                    className={`w-full rounded-full py-2.5 text-center text-xs font-bold sm:w-auto sm:flex-shrink-0 sm:px-5 ${btnBg}`}
                   >
                     {buttonLabel}
                   </span>

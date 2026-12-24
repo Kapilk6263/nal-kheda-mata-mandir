@@ -15,6 +15,7 @@ import templeImg from "@/assets/img2.png";
 import devoteesImg from "@/assets/img1.png";
 import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/i18n";
+import { BTN_3D_CREAM, BTN_3D_GOLD, BTN_3D_GREEN } from "@/lib/button3d";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const imageMap: Record<string, string> = {
@@ -208,9 +209,9 @@ export function Services() {
                         {/* Call Button */}
                         <a
                           href={`tel:${site.phone}`}
-                          className="flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 py-2.5 px-3 text-center text-xs font-bold text-black shadow-sm transition-colors hover:bg-amber-600 sm:text-sm"
+                          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-3 text-center text-xs font-bold sm:text-sm ${BTN_3D_GOLD}`}
                         >
-                          <Phone className="size-3.5 text-black sm:size-4" />
+                          <Phone className="size-3.5 sm:size-4" />
                           {t.services.call || "Call Now"}
                         </a>
 
@@ -221,7 +222,7 @@ export function Services() {
                           )}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] py-2.5 px-3 text-center text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#20ba59] sm:text-sm"
+                          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-3 text-center text-xs font-bold sm:text-sm ${BTN_3D_GREEN}`}
                         >
                           <MessageCircle className="size-3.5 text-white sm:size-4" />
                           WhatsApp
@@ -232,10 +233,10 @@ export function Services() {
                       <button
                         type="button"
                         onClick={() => setActiveSlug(s.slug)}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-[#fff9ee] py-2.5 text-xs font-bold text-amber-900 transition-colors hover:bg-[#faedd1] sm:text-sm"
+                        className={`flex w-full items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold sm:text-sm ${BTN_3D_CREAM}`}
                       >
                         {t.services.knowMore || "Read Complete Vidhi"}{" "}
-                        <ChevronRight className="size-4 text-amber-900" />
+                        <ChevronRight className="size-4" />
                       </button>
                     </div>
                   </div>
@@ -294,16 +295,16 @@ export function Services() {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#20ba59]"
+                  className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-bold ${BTN_3D_GREEN}`}
                 >
                   <MessageCircle className="size-4 text-white" /> {t.services.enquire || "WhatsApp"}
                 </a>
 
                 <a
                   href={`tel:${site.phone}`}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gold px-6 py-4 text-sm font-semibold text-black shadow-md transition-colors hover:bg-gold/90"
+                  className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-bold ${BTN_3D_GOLD}`}
                 >
-                  <Phone className="size-4 text-black" /> {t.services.call || "Call Now"}
+                  <Phone className="size-4" /> {t.services.call || "Call Now"}
                 </a>
               </div>
             </div>

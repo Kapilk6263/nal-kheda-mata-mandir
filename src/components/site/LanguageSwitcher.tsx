@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { languages, useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { BTN_3D_CREAM, BTN_3D_GLASS } from "@/lib/button3d";
 
 export function LanguageSwitcher({ variant }: { variant: "light" | "dark" }) {
   const { lang, setLang, t } = useLanguage();
@@ -27,10 +28,8 @@ export function LanguageSwitcher({ variant }: { variant: "light" | "dark" }) {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 text-sm transition-colors md:px-4 md:py-2.5",
-          variant === "light"
-            ? "border-border bg-card text-primary hover:border-gold"
-            : "border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground hover:border-gold",
+          "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold md:px-4 md:py-2.5",
+          variant === "light" ? BTN_3D_CREAM : BTN_3D_GLASS,
         )}
       >
         <Globe className="size-4 shrink-0" />
